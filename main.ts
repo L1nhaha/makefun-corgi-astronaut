@@ -13,5 +13,6 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "entry.png"), join(outDir, "entry.png"));
-console.log("entry.png written to " + join(outDir, "entry.png"));
+const dest = join(outDir, "entry.png");
+copyFileSync(join(here, "entry.png"), dest);
+console.log("entry.png (1024x1024, corgi astronaut) written to " + dest);
